@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pustaka</title>
+<meta name="description" content="A markdown notebook: split editor and preview, notes kept in your browser, export to .md or .html.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="split">
+<div class="shell">
+  <aside class="sidebar" aria-label="Notes">
+    <div class="side-top">
+      <h1 class="brand">Pustaka</h1>
+      <button id="new-note" class="btn primary">New note</button>
+    </div>
+    <label class="sr" for="search">Search notes</label>
+    <input id="search" class="search" type="search" placeholder="Search notes">
+    <ul id="note-list" class="note-list"></ul>
+    <p id="storage-warn" class="storage-warn" hidden>Your browser is blocking storage, so notes will not be kept after you close this tab. Export anything you want to keep.</p>
+  </aside>
+
+  <div class="desk">
+    <div class="toolbar" role="toolbar" aria-label="Note tools">
+      <button id="toggle-side" class="btn quiet side-toggle" aria-controls="note-list" aria-expanded="true">Notes</button>
+      <div class="seg" role="radiogroup" aria-label="View">
+        <button role="radio" data-view="write" aria-checked="false">Write</button>
+        <button role="radio" data-view="split" aria-checked="true">Split</button>
+        <button role="radio" data-view="read" aria-checked="false">Read</button>
+      </div>
+      <button id="focus" class="btn" aria-pressed="false" title="Focus mode (Ctrl+Shift+F, Esc to leave)">Focus</button>
+      <span class="grow"></span>
+      <button id="export-md" class="btn">Export .md</button>
+      <button id="export-html" class="btn">Export .html</button>
+      <button id="delete-note" class="btn danger">Delete</button>
+      <button id="theme" class="btn quiet" aria-label="Toggle light or dark interface">Theme</button>
+    </div>
+
+    <div class="panes">
+      <div class="pane write-pane">
+        <label class="sr" for="editor">Markdown source</label>
+        <textarea id="editor" spellcheck="true" placeholder="Start writing. # makes a heading, - makes a list."></textarea>
+      </div>
+      <article id="preview" class="pane preview prose" aria-label="Preview" tabindex="0"></article>
+    </div>
+
+    <footer class="statusbar" aria-live="polite">
+      <span id="st-words"></span>
+      <span id="st-chars"></span>
+      <span id="st-read"></span>
+      <span class="grow"></span>
+      <span id="st-saved"></span>
+    </footer>
+  </div>
+</div>
+<script src="md.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
